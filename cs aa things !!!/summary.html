@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+</head>
+<body>
+   <h2>Order Summary</h2>
+
+  <p><strong>Customer Name:</strong> <span id="name2"></span></p>
+  <p><strong>Product:</strong> <span id="duct"></span></p>
+  <p><strong>Quantity:</strong> <span id="ity"></span></p>
+  <p><strong>Total Amount:</strong> ₱<span id="total"></span></p>
+  <p><strong>Pickup Method:</strong> <span id="up"></span></p>
+  <p><strong>Address:</strong> <span id="ress"></span></p>
+
+  <br>
+  <p><strong>Thank you for ordering !!</strong></p>
+
+<script>
+function getCookie(name) {
+  let cname = name + "=";
+  let decodedCookie = decodeURIComponent(document.cookie);
+  let cookies = decodedCookie.split(';');
+
+  for (let i = 0; i < cookies.length; i++) {
+    let c = cookies[i].trim();
+    if (c.indexOf(cname) === 0) {
+      return c.substring(cname.length);
+    }
+  }
+  return "";
+}
+
+
+window.onload = function() {
+  
+  let name = getCookie("username") || localStorage.getItem("name") || "N/A";
+
+  
+  let prod = localStorage.getItem("prod");
+  let quan = localStorage.getItem("quan");
+  let pick = localStorage.getItem("pick");
+  let add = localStorage.getItem("add");
+
+
+  let price = 0;
+  let productName = "";
+
+  if (prod === "value1") {
+    price = 5000;       
+    productName = "Small";
+  } else if (prod === "value2") {
+    price = 100000;      
+    productName = "Large";
+  }
+
+  let total = price * quan;
+
+
+  document.getElementById("name2").innerText = name || "N/A";
+  document.getElementById("duct").innerText = productName;
+  document.getElementById("ity").innerText = quan;
+  document.getElementById("total").innerText = total;
+  document.getElementById("up").innerText = pick;
+  document.getElementById("ress").innerText = pick === "Delivery" ? add : "N/A";
+};
+</script>
+</body>
+</html>

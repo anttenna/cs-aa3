@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pre-Order Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 50px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+      width: 95%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    #terms {
+      width: 10%;
+    }
+
+    button {
+      padding: 10px;
+      width: 100%;
+      margin-top: 5px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Science Project Pre-Order</h2>
+<br><br>
+<p>Project M.A.N.T.A is a trash collection system that doesn't rely on external power supply.</p>
+  <!-- Error Message Area -->
+  <div id="errorMsg" class="error"></div>
+
+  <form onsubmit="return handleOrder()">
+    
+    <label>Name:</label>
+    <input type="text" id="name">
+
+    <label>Product:</label>
+    <select id="variant">
+      <option value="">Select</option>
+      <option value="value1">small</option>
+      <option value="value2">large</option>
+    </select>
+
+    <label>Quantity:</label>
+    <input type="number" id="quantity">
+
+    <label>Pickup Method:</label>
+    <select id="pickup">
+      <option value="">Select</option>
+      <option value="Delivery">Delivery</option>
+      <option value="Meetup">Meetup</option>
+    </select>
+
+    <label>Address (for delivery only):</label>
+    <input type="text" id="address">
+
+    <label>
+      <input type="checkbox" id="terms"> I accept terms
+    </label>
+    <br><br>
+
+    <button type="button" onclick="loadPreviousOrder()">Load Previous Order</button>
+    <button type="submit">Submit</button>
+
+  </form>
+</div>
+
+<script>
+    
+
+  // COOKIE FUNCTIONS
+  function setCookie(name, value, maxAge) {
+    document.cookie = name + "=" + encodeURIComponent(value) +
+    "; max-age=782144; path=/";
+  }
+  
+
+  function getCookie(name) {
+    let cname = name + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let cookies = decodedCookie.split(';');
+
+       for (let i = 0; i < cookies.length; i++) {
+    let c = cookies[i].trim();
+
+    if (c.indexOf(cname) === 0) {
+      return c.substring(cname.length);
+    }
+  }
+  return null;
+}
+
+
+  function deleteCookie(name) {
+    document.cookie = name + "=; max-age=0; path=/";
+  }
+   
+
+
+  // MAIN SUBMIT HANDLER
+   function validateForm(name,prod,quan,pick,term,add,errors){
+        if (!name || !prod || !quan || !pick){
+            errors = errors + 1;
+            return alert("form must be filled out !!!");
+            
+        }
+        else if (quan<=0) {
+            errors = errors + 1;
+            return alert("quantity must be more than 0 !!!");
+            
+        } 
+        else if (pick=="Delivery" && add=="") {
+            errors = errors + 1;
+            return alert("Address must be filled out !!!");
+            
+        }
+        else if (!term){
+            errors = errors + 1;
+            return alert("Terms must be accepted !!!");
+            
+        } 
+        else {
+            return true;
+        }
+ }
+  function handleOrder() {
+    document.getElementById("errorMsg").innerHTML = "";
+
+    // TODO: Get values
+    var name = document.getElementById("name").value;
+    var prod = document.getElementById("variant").value;
+    var quan = document.getElementById("quantity").value;
+    var pick = document.getElementById("pickup").value;
+    var term = document.getElementById("terms").checked;
+    var add = document.getElementById("address").value;
+    // TODO: Validation
+    
+     if (!validateForm(name, prod, quan, pick, term, add)) {
+    return false;
+     }
+    
+    
+    // If invalid: Display appropriate error message
+    // return false;
+
+    // Otherwise: Store data (cookies + localStorage)
+    setCookie("username", name);
+    localStorage.setItem("name", name);
+    localStorage.setItem("prod", prod);
+    localStorage.setItem("quan", quan);
+    localStorage.setItem("pick", pick);
+    localStorage.setItem("term", term);
+    localStorage.setItem("add", add);
+    // Redirect to summary.html
+    
+    window.location.href = "summary.html";
+
+    return false;
+  }
+
+  // LOAD PREVIOUS ORDER
+  function loadPreviousOrder() {
+     // TODO: Retrieve stored data
+  let name = localStorage.getItem("name");
+    // TODO: If no data: Display error message "No previous order data"
+  if (!name) {
+    document.getElementById("errorMsg").innerHTML = "No previous order data";
+    return;
+  }
+// TODO: Otherwise: Populate fields
+  document.getElementById("name").value = name;
+  document.getElementById("variant").value = localStorage.getItem("prod");
+  document.getElementById("quantity").value = localStorage.getItem("quan");
+  document.getElementById("pickup").value = localStorage.getItem("pick");
+  document.getElementById("terms").checked = localStorage.getItem("term") === "true";
+  document.getElementById("address").value = localStorage.getItem("add");
+}
+   
+
+    
+
+    
+
+
+</script>
+
+</body>
+</html>
